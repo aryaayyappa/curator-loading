@@ -1,0 +1,201 @@
+@import url(https://fonts.googleapis.com/css?family=Passion+One);
+
+/* ============================================
+   THE CURATOR ANIMATION — scoped to .curator-animation
+   Drop the wrapper div + this CSS into any vanilla project.
+   ============================================ */
+
+.curator-animation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #D30215;
+  overflow: hidden;
+  font-family: "Passion One", impact;
+}
+
+/* Hidden radio inputs that drive the replay mechanic */
+.curator-animation .retrigger {
+  position: absolute;
+  left: -5em;
+  opacity: 0;
+}
+
+/* Animated background texture */
+.curator-animation .bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/28359/marvel.jpg");
+  animation: curator-fade 6s steps(30) forwards;
+}
+.curator-animation #retrigger--1:checked ~ .bg {
+  animation-name: curator-fade--1;
+}
+.curator-animation #retrigger--2:checked ~ .bg {
+  animation-name: curator-fade--2;
+}
+
+@keyframes curator-fade--1 {
+  0%   { background-position: 0 0;               opacity: 1; }
+  50%  { background-position: 2000% 2000%;        opacity: 0.6; }
+  100% { background-position: -2000% -2000%;      opacity: 0; }
+}
+@keyframes curator-fade--2 {
+  0%   { background-position: 0 0;               opacity: 1; }
+  50%  { background-position: 2000% 2000%;        opacity: 0.6; }
+  100% { background-position: -2000% -2000%;      opacity: 0; }
+}
+
+/* 3D pane that centres the stack */
+.curator-animation .pane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scaleY(1.3);
+  perspective: 700px;
+}
+
+/* Rotating stack */
+.curator-animation .rotate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate3d(1, -1, 0, 40deg) scale(2);
+  transform-style: preserve-3d;
+  animation: curator-rotate 6s 2s forwards;
+}
+.curator-animation #retrigger--1:checked ~ .pane .rotate {
+  animation-name: curator-rotate--1;
+}
+.curator-animation #retrigger--2:checked ~ .pane .rotate {
+  animation-name: curator-rotate--2;
+}
+
+@keyframes curator-rotate--1 {
+  0%   { transform: translate(-50%, -50%) rotate3d(1, -1, 0, 40deg) scale(2); }
+  50%  { transform: translate(-50%, -50%) rotate3d(0, 0, 0, 0deg) scale(1.1); }
+  100% { transform: translate(-50%, -50%) rotate3d(0, 0, 0, 0deg) scale(1); }
+}
+@keyframes curator-rotate--2 {
+  0%   { transform: translate(-50%, -50%) rotate3d(1, -1, 0, 40deg) scale(2); }
+  50%  { transform: translate(-50%, -50%) rotate3d(0, 0, 0, 0deg) scale(1.1); }
+  100% { transform: translate(-50%, -50%) rotate3d(0, 0, 0, 0deg) scale(1); }
+}
+
+/* Individual logo layers */
+.curator-animation .logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%);
+  font-size: 9em;
+  letter-spacing: -0.06em;
+  animation: curator-hide 8s linear forwards;
+  padding: 0 0.2em;
+  line-height: 1;
+  border: 0.02em solid black;
+}
+.curator-animation #retrigger--1:checked ~ .pane .logo { animation-name: curator-hide--1; }
+.curator-animation #retrigger--2:checked ~ .pane .logo { animation-name: curator-hide--2; }
+
+/* Front layer gets the image-fill + colour animation */
+.curator-animation .logo:nth-child(1) {
+  animation: curator-change 8s steps(30) forwards;
+  background: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/28359/marvel.jpg");
+  background-size: 2000px auto;
+  -webkit-background-clip: text;
+  -webkit-filter: drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black) drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black);
+  color: transparent;
+}
+.curator-animation #retrigger--1:checked ~ .pane .logo:nth-child(1) { animation-name: curator-change--1; }
+.curator-animation #retrigger--2:checked ~ .pane .logo:nth-child(1) { animation-name: curator-change--2; }
+
+/* Depth layers: each pushed 1px further back in Z */
+.curator-animation .logo:nth-child(2)  { transform: translate3d(-50%, -50%, -2px); }
+.curator-animation .logo:nth-child(3)  { transform: translate3d(-50%, -50%, -3px); }
+.curator-animation .logo:nth-child(4)  { transform: translate3d(-50%, -50%, -4px); }
+.curator-animation .logo:nth-child(5)  { transform: translate3d(-50%, -50%, -5px); }
+.curator-animation .logo:nth-child(6)  { transform: translate3d(-50%, -50%, -6px); }
+.curator-animation .logo:nth-child(7)  { transform: translate3d(-50%, -50%, -7px); }
+.curator-animation .logo:nth-child(8)  { transform: translate3d(-50%, -50%, -8px); }
+.curator-animation .logo:nth-child(9)  { transform: translate3d(-50%, -50%, -9px); }
+.curator-animation .logo:nth-child(10) { transform: translate3d(-50%, -50%, -10px); }
+.curator-animation .logo:nth-child(11) { transform: translate3d(-50%, -50%, -11px); }
+.curator-animation .logo:nth-child(12) { transform: translate3d(-50%, -50%, -12px); }
+.curator-animation .logo:nth-child(13) { transform: translate3d(-50%, -50%, -13px); }
+.curator-animation .logo:nth-child(14) { transform: translate3d(-50%, -50%, -14px); }
+.curator-animation .logo:nth-child(15) { transform: translate3d(-50%, -50%, -15px); }
+.curator-animation .logo:nth-child(16) { transform: translate3d(-50%, -50%, -16px); }
+.curator-animation .logo:nth-child(17) { transform: translate3d(-50%, -50%, -17px); }
+.curator-animation .logo:nth-child(18) { transform: translate3d(-50%, -50%, -18px); }
+.curator-animation .logo:nth-child(19) { transform: translate3d(-50%, -50%, -19px); }
+.curator-animation .logo:nth-child(20) { transform: translate3d(-50%, -50%, -20px); }
+
+/* Hide animation (layers fade out) */
+@keyframes curator-hide--1 {
+  0%   { visibility: visible; opacity: 1; }
+  100% { visibility: hidden;  opacity: 0; }
+}
+@keyframes curator-hide--2 {
+  0%   { visibility: visible; opacity: 1; }
+  100% { visibility: hidden;  opacity: 0; }
+}
+
+/* Colour / texture change on front layer */
+@keyframes curator-change--1 {
+  0%   { background-position: 0 0;       color: rgba(150,150,0,0.4); filter: drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black) drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black); border-color: black; }
+  50%  { background-position: 200% 200%; color: rgba(150,150,0,0.4); filter: drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black) drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black); border-color: white; }
+  100% { background-position: -200% -200%; color: white; filter: drop-shadow(0 0 0 white); border-color: white; }
+}
+@keyframes curator-change--2 {
+  0%   { background-position: 0 0;       color: rgba(150,150,0,0.4); filter: drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black) drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black); border-color: black; }
+  50%  { background-position: 200% 200%; color: rgba(150,150,0,0.4); filter: drop-shadow(0 -1px 0 black) drop-shadow(0 1px 0 black) drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black); border-color: white; }
+  100% { background-position: -200% -200%; color: white; filter: drop-shadow(0 0 0 white); border-color: white; }
+}
+
+/* Play Again button */
+.curator-animation .buttons {
+  position: absolute;
+  z-index: 3;
+  top: 1em;
+  left: 50%;
+  width: 10em;
+  margin-left: -5em;
+  height: 2em;
+  line-height: 2em;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  animation: curator-button 8s linear;
+}
+.curator-animation #retrigger--1:checked ~ .buttons { animation-name: curator-buttons--1; }
+.curator-animation #retrigger--2:checked ~ .buttons { animation-name: curator-buttons--2; }
+
+@keyframes curator-buttons--1 {
+  0%, 99% { visibility: hidden; }
+  100%     { visibility: visible; }
+}
+@keyframes curator-buttons--2 {
+  0%, 99% { visibility: hidden; }
+  100%     { visibility: visible; }
+}
+
+.curator-animation .buttons .button {
+  padding: 0.3em 1em;
+  color: black;
+  font-size: 1.3em;
+  display: none;
+  cursor: pointer;
+  border: 2px solid black;
+  font-family: "Passion One", impact;
+}
+.curator-animation .buttons .button:hover {
+  color: white;
+  background: black;
+}
+.curator-animation #retrigger--2:checked ~ .buttons .button--1 { display: block; }
+.curator-animation #retrigger--1:checked ~ .buttons .button--2 { display: block; }
